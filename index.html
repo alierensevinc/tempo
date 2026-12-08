@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tempo; futbol, basketbol, voleybol, tenis ve motor sporları haberlerini tek akışta toplayan, takımına göre kişiselleşen sade bir iPhone uygulaması."
+    />
+    <meta name="theme-color" content="#135026" />
+    <meta property="og:title" content="Tempo | Günün spor gündemi tek akışta" />
+    <meta
+      property="og:description"
+      content="Futbol, basketbol, voleybol, tenis ve motor sporları haberleri; takımına özel Kulüp Vitrini ile."
+    />
+    <meta property="og:image" content="assets/og.jpg" />
+    <title>Tempo | Günün spor gündemi tek akışta</title>
+    <link rel="icon" type="image/png" href="assets/icon-512.png" />
+    <link rel="apple-touch-icon" href="assets/icon-512.png" />
+    <link rel="stylesheet" href="assets/legal.css" />
+    <style>
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 48px;
+        padding-block: 64px 56px;
+      }
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 18px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        color: var(--brand);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(38px, 6vw, 60px);
+        font-weight: 800;
+        letter-spacing: -1.8px;
+        line-height: 1.05;
+      }
+      .hero h1 span {
+        color: var(--brand);
+      }
+      .lead {
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .cta svg {
+        width: 18px;
+        height: 18px;
+      }
+      .cta-note {
+        display: block;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .phone {
+        width: min(100%, 280px);
+        padding: 9px;
+        border-radius: 46px;
+        background: #101a13;
+        box-shadow:
+          0 0 0 1px #2c3a30 inset,
+          0 30px 70px rgb(19 80 38 / 22%);
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1206 / 2622;
+        border-radius: 38px;
+        background: #f2f4f1;
+      }
+      .hero-phones {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        padding-block: 8px 24px;
+      }
+      .hero-phones .phone:first-child {
+        position: relative;
+        z-index: 1;
+        transform: translateX(-22%) rotate(-3deg);
+      }
+      .hero-phones .phone.back {
+        position: absolute;
+        top: 48px;
+        left: 50%;
+        width: min(80%, 240px);
+        transform: translateX(-8%) rotate(7deg);
+      }
+
+      .gallery {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(170px, 1fr);
+        gap: 20px;
+        padding: 4px 4px 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+      }
+      .gallery figure {
+        margin: 0;
+        scroll-snap-align: start;
+      }
+      .gallery .phone {
+        width: 100%;
+        padding: 7px;
+        border-radius: 36px;
+        box-shadow: 0 16px 40px rgb(19 80 38 / 14%);
+      }
+      .gallery .phone img {
+        border-radius: 30px;
+      }
+      .gallery figcaption {
+        margin-top: 14px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .gallery figcaption span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+
+      .section {
+        padding-block: 56px;
+        border-top: 1px solid var(--line);
+      }
+      .section h2 {
+        margin: 0 0 12px;
+        font-size: clamp(26px, 4vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.8px;
+      }
+      .section > p,
+      .band > div > p {
+        max-width: 620px;
+        margin: 0 0 32px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: #fff;
+      }
+      .card .icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      .card .icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .band {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 40px;
+        padding: clamp(24px, 5vw, 48px);
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 100% 0, rgb(111 207 143 / 28%), transparent 60%),
+          linear-gradient(160deg, #135026, #0b2e16);
+        color: #fff;
+      }
+      .band h2 {
+        color: #fff;
+      }
+      .band > div > p {
+        margin-bottom: 20px;
+        color: #cfe3d5;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        padding: 8px 14px;
+        border: 1px solid rgb(255 255 255 / 22%);
+        border-radius: 999px;
+        background: rgb(255 255 255 / 8%);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .band .phone {
+        justify-self: center;
+        width: min(100%, 250px);
+        box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+      }
+
+      .privacy {
+        padding: clamp(24px, 5vw, 48px);
+        border: 1px solid #cfe3d5;
+        border-radius: 24px;
+        background: linear-gradient(160deg, var(--brand-soft), #fff 70%);
+      }
+      .privacy ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .privacy li {
+        padding-left: 26px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+        background: no-repeat 0 3px / 16px
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23135026' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .steps {
+        counter-reset: step;
+      }
+      .steps .card {
+        counter-increment: step;
+      }
+      .steps .card::before {
+        content: counter(step);
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        margin-bottom: 14px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 600;
+      }
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 32px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .site-footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .site-footer nav {
+        display: flex;
+        gap: 16px;
+      }
+
+      @media (max-width: 760px) {
+        .hero,
+        .band {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-block: 40px;
+          text-align: center;
+        }
+        .lead {
+          font-size: 16px;
+        }
+        .hero-phones {
+          overflow-x: clip;
+        }
+        .hero-phones .phone {
+          width: 220px;
+        }
+        .hero-phones .phone.back {
+          width: 180px;
+        }
+        .gallery {
+          grid-auto-columns: 62%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="legal-page">
+      <header class="legal-header">
+        <a class="legal-brand" href="./" aria-label="Tempo ana sayfa">
+          <img src="assets/icon-512.png" alt="" />
+          <span>Tempo</span>
+        </a>
+        <nav class="legal-nav" aria-label="Site">
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#ekranlar">Ekranlar</a>
+          <a href="support">Destek</a>
+          <a href="privacy-policy">Gizlilik</a>
+          <a href="terms-and-conditions">Koşullar</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <span class="eyebrow">iPhone için · Ücretsiz</span>
+            <h1>Günün spor gündemi, <span>tek akışta.</span></h1>
+            <p class="lead">
+              Tempo; futbol, basketbol, voleybol, tenis ve motor sporları
+              haberlerini Türkiye'nin önde gelen spor kaynaklarından toplar.
+              Takımını seç, branşlarını belirle; gerisini Tempo halletsin.
+            </p>
+            <!-- App Store linki gelince span'i <a class="cta" href="https://apps.apple.com/..."> yap. -->
+            <span class="cta">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z" />
+              </svg>
+              Yakında App Store'da
+            </span>
+            <span class="cta-note">Hesap yok, reklam yok, takip yok.</span>
+          </div>
+
+          <div class="hero-phones">
+            <div class="phone">
+              <img
+                src="assets/screens/akis-kulup.jpg"
+                width="598"
+                height="1300"
+                alt="Tempo ana akışı: Kulüp Vitrini, Öne Çıkanlar ve Son Haberler"
+              />
+            </div>
+            <div class="phone back" aria-hidden="true">
+              <img src="assets/screens/akis.jpg" width="598" height="1300" alt="" />
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="ozellikler">
+          <h2>Takip ettiğin her şey, tek yerde</h2>
+          <p>
+            Onlarca site ve uygulama arasında gezmeden; sade, hızlı ve
+            okunaklı bir spor haber akışı.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7l4 3-1.5 5h-5L8 10z" />
+                </svg>
+              </div>
+              <h3>Beş branş, tek akış</h3>
+              <p>
+                Futbol, basketbol, voleybol, tenis ve motor sporları. Sadece
+                ilgilendiğin branşları seç, akışın ona göre şekillensin.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" />
+                </svg>
+              </div>
+              <h3>Kulüp Vitrini</h3>
+              <p>
+                Beşiktaş, Fenerbahçe, Galatasaray veya Trabzonspor'u seç;
+                takımının en güncel haberleri akışın en üstünde seni beklesin.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5h16M4 12h16M4 19h10" />
+                </svg>
+              </div>
+              <h3>Güvenilir kaynaklar</h3>
+              <p>
+                NTV Spor, TRT Spor, Fotomaç ve Sözcü'nün güncel haberleri;
+                her haberin kaynağı açıkça belirtilir.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12v18l-6-4-6 4z" />
+                </svg>
+              </div>
+              <h3>Kayıtlı haberler</h3>
+              <p>
+                Sonra okumak istediğin haberleri tek dokunuşla kaydet,
+                istediğin zaman geri dön.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" />
+                  <path d="M3 3l18 18" />
+                </svg>
+              </div>
+              <h3>Bağlantı yokken de</h3>
+              <p>
+                Son yüklenen haberler cihazında saklanır; internet olmadığında
+                bile akışını okumaya devam edebilirsin.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+                </svg>
+              </div>
+              <h3>Açık ve koyu tema</h3>
+              <p>
+                Sistem temasını takip eder ya da açık/koyu görünümü sen seç.
+                Haberleri uygulama içinden aç, tek dokunuşla paylaş.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="ekranlar">
+          <h2>Yakından bak</h2>
+          <p>Büyük başlıklar, net etiketler ve her habere tek dokunuşla erişim.</p>
+          <div class="gallery">
+            <figure>
+              <div class="phone">
+                <img src="assets/screens/takim.jpg" width="598" height="1300" loading="lazy" alt="Kulüp seçimi ekranı" />
+              </div>
+              <figcaption>Takımını seç<span>İstersen bir kulüp seç, istersen tüm spor haberleriyle devam et.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img src="assets/screens/branslar.jpg" width="598" height="1300" loading="lazy" alt="Spor branşları seçim ekranı" />
+              </div>
+              <figcaption>Branşlarını belirle<span>Futbol, basketbol, voleybol, tenis ve motor sporları.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img src="assets/screens/akis-kulup.jpg" width="598" height="1300" loading="lazy" alt="Kulüp Vitrini ve Öne Çıkanlar" />
+              </div>
+              <figcaption>Kulüp Vitrini<span>Takımının haberleri akışın en üstünde.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img src="assets/screens/akis.jpg" width="598" height="1300" loading="lazy" alt="Öne Çıkanlar ve Son Haberler akışı" />
+              </div>
+              <figcaption>Öne Çıkanlar<span>Seçtiğin branşlardan günün öne çıkan haberleri.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img src="assets/screens/kayitli.jpg" width="598" height="1300" loading="lazy" alt="Kayıtlı haberler listesi" />
+              </div>
+              <figcaption>Kayıtlı Haberler<span>Sonra okumak için ayırdığın haberler.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="kaynaklar">
+          <div class="band">
+            <div>
+              <h2>Kaynağı belli, gündemi taze</h2>
+              <p>
+                Tempo haberleri yayıncıların herkese açık RSS akışlarından
+                alır, başlık ve kısa özetle gösterir; haberin tamamını
+                yayıncının kendi sayfasında okursun.
+              </p>
+              <ul class="chips">
+                <li>NTV Spor</li>
+                <li>TRT Spor</li>
+                <li>Fotomaç</li>
+                <li>Sözcü</li>
+              </ul>
+            </div>
+            <div class="phone">
+              <img src="assets/screens/akis.jpg" width="598" height="1300" loading="lazy" alt="Kaynak etiketli haber kartları" />
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="gizlilik">
+          <div class="privacy">
+            <h2>Gizliliğine saygılı</h2>
+            <p>
+              Tempo'nun bir sunucusu yok. Tercihlerin ve kayıtlı haberlerin
+              yalnızca iPhone'unda durur.
+            </p>
+            <ul>
+              <li>Üyelik veya hesap gerektirmez.</li>
+              <li>Reklam, analiz ya da takip aracı içermez.</li>
+              <li>Takım, branş ve tema tercihlerin cihazında saklanır.</li>
+              <li>Kayıtlı haberler ve önbellek yalnızca cihazındadır.</li>
+              <li>Konum, kişiler, kamera gibi izinler istemez.</li>
+              <li>Uygulamayı sildiğinde tüm verileri de silinir.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Bir dakikada hazır</h2>
+          <p>Kurulum yok, üyelik yok.</p>
+          <div class="grid steps">
+            <article class="card">
+              <h3>Takımını seç</h3>
+              <p>Kulüp Vitrini için bir takım seç ya da bu adımı geç.</p>
+            </article>
+            <article class="card">
+              <h3>Branşlarını belirle</h3>
+              <p>Takip etmek istediğin spor dallarını işaretle.</p>
+            </article>
+            <article class="card">
+              <h3>Okumaya başla</h3>
+              <p>Akışın hazır; aşağı çekerek istediğin an yenile.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span
+          >© 2026 Tempo. Haber içerikleri ilgili yayıncılara, kulüp adları ve
+          logoları sahiplerine aittir.</span
+        >
+        <nav aria-label="Yasal">
+          <a href="privacy-policy">Gizlilik Politikası</a>
+          <a href="terms-and-conditions">Kullanım Koşulları</a>
+          <a href="support">Destek</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
