@@ -8,6 +8,7 @@
       content="Tempo; futbol, basketbol, voleybol, tenis ve motor sporları haberlerini tek akışta toplayan, takımına göre kişiselleşen sade bir iPhone uygulaması."
     />
     <meta name="theme-color" content="#135026" />
+    <meta name="apple-itunes-app" content="app-id=6844041455" />
     <meta property="og:title" content="Tempo | Günün spor gündemi tek akışta" />
     <meta
       property="og:description"
@@ -167,7 +168,7 @@
       }
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(3, 1fr);
         gap: 16px;
       }
       .card {
@@ -323,6 +324,9 @@
         .hero-phones .phone.back {
           width: 180px;
         }
+        .grid {
+          grid-template-columns: 1fr;
+        }
         .gallery {
           grid-auto-columns: 62%;
         }
@@ -355,13 +359,12 @@
               haberlerini Türkiye'nin önde gelen spor kaynaklarından toplar.
               Takımını seç, branşlarını belirle; gerisini Tempo halletsin.
             </p>
-            <!-- App Store linki gelince span'i <a class="cta" href="https://apps.apple.com/..."> yap. -->
-            <span class="cta">
+            <a class="cta" href="https://apps.apple.com/tr/app/tempo-spor-haberleri/id6844041455">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z" />
               </svg>
-              Yakında App Store'da
-            </span>
+              App Store'dan İndir
+            </a>
             <span class="cta-note">Hesap yok, reklam yok, takip yok.</span>
           </div>
 
@@ -563,7 +566,8 @@
 
       <footer class="site-footer">
         <span
-          >© 2026 Tempo. Haber içerikleri ilgili yayıncılara, kulüp adları ve
+          ><a href="https://apps.apple.com/tr/app/tempo-spor-haberleri/id6844041455">App Store</a>
+          · © 2026 Tempo. Haber içerikleri ilgili yayıncılara, kulüp adları ve
           logoları sahiplerine aittir.</span
         >
         <nav aria-label="Yasal">

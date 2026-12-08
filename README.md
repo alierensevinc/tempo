@@ -9,6 +9,8 @@ Tempo iPhone uygulamasının tanıtım sitesi; GitHub Pages ile yayınlanır.
 | Kullanım Koşulları | https://alierensevinc.github.io/tempo/terms-and-conditions |
 | Destek | https://alierensevinc.github.io/tempo/support |
 
+App Store: https://apps.apple.com/tr/app/tempo-spor-haberleri/id6844041455 (app id `6844041455`).
+
 App Store Connect'te gizlilik politikası, destek ve pazarlama URL'leri olarak bunları kullan.
 
 ## Yayınlama
@@ -29,5 +31,4 @@ Yerelde bakmak için: `python3 -m http.server` ve `http://localhost:8000/` (yere
 
 ## Yapılacaklar
 
-- Uygulama App Store'a çıkınca `index.html`'deki "Yakında App Store'da" düğmesini gerçek App Store linkiyle değiştir (dosyada yorum satırı var) ve `<head>`e `<meta name="apple-itunes-app" content="app-id=...">` ekle.
 - Gizlilik/koşullarda uygulamaya veri toplayan bir şey (analiz, reklam, hesap) eklenirse metni güncelle.
